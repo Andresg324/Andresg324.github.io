@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Research — Andres Garcia</title>
+    <meta name="author" content="Andres Garcia">
+    <meta name="description" content="Research by Andres Garcia on robot learning, vision-language-action models, and evaluation.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="site-title" href="index.html">Andres Garcia</a>
+        <nav class="site-nav" aria-label="Pages">
+          <a href="index.html">Home</a><a href="research.html" aria-current="page">Research</a><a href="background.html">Background</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="first">
+        <h2>Research</h2>
+        <p class="section-intro">
+          I'm interested in robot learning, imitation learning, and evaluation. My recent work looks at how robot policies behave beyond their success rate, how to design benchmark tasks that credit partial progress, not just pass or fail, and how evaluations of language-model probes can mislead.
+        </p>
+
+        <article class="paper" id="diversity">
+          <div class="paper-media">
+            <div class="swap">
+              <img src="images/andres/bench.png" alt="The SO-ARM101 teleoperation bench with overhead camera" width="320" height="256">
+              <video class="swap-top" src="images/andres/clips/clip1_clean_success.mp4" poster="images/andres/clips/clip1_clean_success.jpg" autoplay muted loop playsinline aria-label="Policy completing the pick-and-place task"></video>
+            </div>
+          </div>
+          <div class="paper-info">
+            <a href="https://github.com/Andresg324/so101-vla-data-study/blob/main/README.md" class="papertitle">Demonstration Diversity Is Not Free at a Fifty-Episode Adaptation Budget</a>
+            <div class="paper-meta"><strong>Andres Garcia</strong></div>
+            <div class="paper-meta"><em>NeurIPS 2026 New in ML Workshop</em>, poster</div>
+            <div class="paper-links"><a href="papers/Garcia_2026_demonstration_diversity.pdf">paper</a><span class="sep">/</span><a href="https://github.com/Andresg324/so101-vla-data-study">code</a><span class="sep">/</span><a href="https://huggingface.co/Andresg324">datasets &amp; checkpoints</a><span class="sep">/</span><a href="data/Garcia_2026_demonstration_diversity_poster.pdf">poster</a><span class="sep">/</span><a href="#clips">video clips</a></div>
+            <p class="paper-desc">A pre-registered comparison of four ways to spend 50 demonstrations when fine-tuning SmolVLA, scored on 707 real rollouts. Both registered comparisons were null, but joint telemetry shows single-position policies replay one fixed reach, and policies inherit their demonstrator's habits.</p>
+          </div>
+        </article>
+
+        <article class="paper" id="robocurve">
+          <div class="paper-media">
+            <img class="cover" src="images/andres/robocurve_task.png" alt="Accepted task: two YAM arms preheating an air fryer that has a loose parchment liner, in NVIDIA Isaac Lab-Arena" width="632" height="348">
+          </div>
+          <div class="paper-info">
+            <a href="https://bounty.robocurve.org/" class="papertitle">21 Accepted Tasks for Robocurve's Open-Source Robotics Benchmark</a>
+            <div class="paper-meta"><strong>Andres Garcia</strong>, Andrew Wang</div>
+            <div class="paper-meta"><em>Robocurve benchmarking program</em>, 2026, two-person team</div>
+            <div class="paper-links"><a href="https://bounty.robocurve.org/">program</a></div>
+            <p class="paper-desc">Designed 124 simulated bimanual manipulation tasks for two YAM arms in NVIDIA Isaac Lab-Arena, each with a partial-credit scorer, a scripted full-score demo, and a real-world trial protocol scorable from video. 21 were accepted after blind review (17%, vs. about 14% program-wide), and our team tied for 9th of 88.</p>
+          </div>
+        </article>
+
+        <article class="paper" id="probes">
+          <div class="paper-media">
+            <img src="images/andres/probes.png" alt="How each of nine open language models lies: denying true statements vs. affirming false ones" width="640" height="320">
+          </div>
+          <div class="paper-info">
+            <a href="https://github.com/Andresg324/truth-probes/blob/main/README.md" class="papertitle">What Deception Probes Read and How Evaluations of Them Fail</a>
+            <div class="paper-meta"><strong>Andres Garcia</strong></div>
+            <div class="paper-meta"><em>Preprint</em>, 2026</div>
+            <div class="paper-links"><a href="papers/Garcia_2026_deception_probes.pdf">paper</a><span class="sep">/</span><a href="https://github.com/Andresg324/truth-probes">code</a></div>
+            <p class="paper-desc">Lie-detection probes are usually tested by telling a model to lie. In seven of nine open models (0.5B to 14B), this test can't separate a probe that detects lies from one that detects the instruction, since six lie almost only one way (e.g., always answering No), and one fails a preset balance check. Where the test can be read, the probe tracks the instruction about four times more than false answers.</p>
+          </div>
+        </article>
+        <!-- Hidden for now, pending review:
+        <article class="paper no-media" id="emergent">
+          <div class="paper-info">
+            <a href="https://github.com/Andresg324/generalization_study" class="papertitle">Is Suppressed Emergent Misalignment Readable Without the Trigger?</a>
+            <div class="paper-meta"><strong>Andres Garcia</strong></div>
+            <div class="paper-meta"><em>Project report</em>, 2026</div>
+            <div class="paper-links"><a href="https://github.com/Andresg324/generalization_study">code</a></div>
+            <p class="paper-desc">Three Qwen2.5-14B models fine-tuned on matched medical advice. Without the trigger, an inoculated model shows no misalignment and projects below the control; with it, behavior returns almost fully while the projection recovers only partially.</p>
+          </div>
+        </article>
+        -->
+      </section>
+
+      <section id="clips">
+        <h2>Video clips from the SO-ARM101 study</h2>
+        <p class="section-intro">
+          Autonomous SmolVLA rollouts from the <a href="#diversity">demonstration-diversity study</a>. Each clip shows a way a policy failed, or nearly did.
+        </p>
+        <div class="clips">
+          <figure>
+            <video src="images/andres/clips/clip2_offset_2in.mp4" poster="images/andres/clips/clip2_offset_2in.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained on one spot: with the cube moved two inches, the arm still reaches for the trained spot.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/andres/clips/clip6_correct_aim_no_grasp.mp4" poster="images/andres/clips/clip6_correct_aim_no_grasp.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained at ten positions, tested at a new one: aims within 0.1° but misses the grasp.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/andres/clips/clip7_density_selector.mp4" poster="images/andres/clips/clip7_density_selector.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained at two positions, tested at a third: turns toward one, then commits to the other.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/andres/clips/clip4_drop_no_recovery.mp4" poster="images/andres/clips/clip4_drop_no_recovery.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained on demos with deliberate drops: copies the drop but rarely recovers.</figcaption>
+          </figure>
+          <figure>
+            <video src="images/andres/clips/clip5_rare_regrasp.mp4" poster="images/andres/clips/clip5_rare_regrasp.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained on demos with deliberate drops: one of the rare re-grasps (6 of 53 drop episodes).</figcaption>
+          </figure>
+          <figure>
+            <video src="images/andres/clips/clip3_no_motion.mp4" poster="images/andres/clips/clip3_no_motion.jpg" autoplay muted loop playsinline></video>
+            <figcaption>Trained at ten positions: across both seeds, the arm never left its starting pose in about a fifth of episodes.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
