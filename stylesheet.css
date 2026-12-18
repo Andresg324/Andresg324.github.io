@@ -309,6 +309,11 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+/* Background page: room for ranges like "2026–Present" */
+.dated.wide-dates .date {
+  flex-basis: 104px;
+}
+
 /* Home page research list: title, then venue on its own line */
 .title-list li {
   margin-bottom: 12px;
@@ -490,5 +495,9 @@ h2 {
 
   .dated .date {
     flex-basis: 72px;
+  }
+
+  .dated.wide-dates .date {
+    flex-basis: 96px;
   }
 }
