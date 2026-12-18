@@ -311,7 +311,8 @@ h2 {
 
 /* Background page: room for ranges like "2026–Present" */
 .dated.wide-dates .date {
-  flex-basis: 104px;
+  flex-basis: 112px;
+  white-space: nowrap;
 }
 
 /* Home page research list: title, then venue on its own line */
@@ -498,6 +499,6 @@ h2 {
   }
 
   .dated.wide-dates .date {
-    flex-basis: 96px;
+    flex-basis: 100px;
   }
 }
